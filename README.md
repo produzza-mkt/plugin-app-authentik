@@ -3,7 +3,7 @@
 A cada 5 minutos lê os usuários do Authentik e suspende, no Mailflare, a conta vinculada de quem foi desativado lá. Barra
 senha, SSO, senhas de app, IMAP, envio e chaves de API; nada é apagado. Se a pessoa volta no Authentik, a conta volta.
 
-Estado: em teste sobre o Mailflare 0.6.5; não está em produção. Decisão: `produzza-mkt/devops`,
+Estado: em uso sobre o Mailflare 0.6.5 (2026-12-23). Decisão: `produzza-mkt/devops`,
 `docs/decisoes/0011-desligamento-consulta-o-authentik.md`.
 
 ## Configurar
