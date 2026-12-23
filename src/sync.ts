@@ -50,7 +50,7 @@ async function knownAccounts(env: CloudflareEnv, issuer: string): Promise<Linked
 		byUser.delete(account.userId);
 		const same = row?.issuer === issuer && row.subject === account.subject;
 		// Another identity starts clean, except that a suspension of ours stays ours to undo.
-		if (!row) await getDb(env).insert(authentikAccounts).values({ userId: account.userId, issuer, subject: account.subject });
+		if (!row) await getDb(env).insert(authentikAccounts).values({ userId: account.userId, issuer, subject: account.subject }).onConflictDoNothing(); // Two rounds can meet a new account at once.
 		else if (!same) await remember(env, account.userId, { issuer, subject: account.subject, missingSince: null, heldAt: null });
 		accounts.push({ ...account, oldIssuer: false, missingSince: same ? row.missingSince : null, heldAt: same ? row.heldAt : null, suspendedAt: row?.suspendedAt ?? null });
 	}

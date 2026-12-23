@@ -1,7 +1,7 @@
 CREATE TABLE `authentik_accounts` (
 	`user_id` varchar(191) NOT NULL,
-	`issuer` text NOT NULL,
-	`subject` text NOT NULL,
+	`issuer` longtext NOT NULL,
+	`subject` longtext NOT NULL,
 	`missing_since` bigint,
 	`held_at` bigint,
 	`suspended_at` bigint,

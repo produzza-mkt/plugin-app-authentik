@@ -124,6 +124,12 @@ test("two rounds at once suspend once, and the account is still restored later",
 	assert.deepEqual(disabled(), []);
 });
 
+test("the very first round, twice at once: both finish and every account is noted once", async (t) => {
+	const { sqlite, run } = await world(t, ["ana", "bia"]);
+	await Promise.all([run(), run()]);
+	assert.equal(sqlite.prepare("select count(*) n from authentik_accounts").get().n, 3);
+});
+
 test("a round that died after marking is finished by a later one", async (t) => {
 	const { sqlite, idp, disabled, run } = await world(t, ["ana", "bia"]);
 	await run();
