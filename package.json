@@ -1,0 +1,27 @@
+{
+	"name": "@mailflare/plugin-app-authentik",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"mailflare": {
+		"id": "app-authentik",
+		"repository": "produzza-mkt/plugin-app-authentik",
+		"name": "Authentik offboarding",
+		"description": "Suspends the account of a person who was deactivated in Authentik, and restores it when they come back.",
+		"kind": "app",
+		"requires": {},
+		"mailflare": ">=0.6.0",
+		"capabilities": [],
+		"tables": [
+			"authentik_accounts"
+		],
+		"sdk": "^1.0.0"
+	},
+	"dependencies": {
+		"@mailflare/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only"
+}
